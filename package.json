@@ -1,0 +1,13 @@
+{
+  "name": "gully-jam",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A street band you can play in the browser: ten characters, a 16-step beat grid and eight old tunes.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/baloo-2": "5.3.1",
+    "@fontsource/modak": "5.3.1"
+  }
+}

@@ -1,0 +1,134 @@
+/* Gully Jam. One world: a lime-washed blue wall at night, lit by festival bulbs.
+   Layout idea: the street scene is the loud part; the beat board under it stays quiet and flat. */
+:root{
+  --night:#110d2b;      /* board + page ground */
+  --night-2:#211a4f;    /* resting cell */
+  --line:#352b7c;       /* hairlines */
+  --chuna:#fff1cf;      /* lime-wash cream, all text */
+  --dim:#a99fd6;        /* quiet text */
+  --genda:#ffc531;      /* marigold, the one accent for controls */
+  --gulabi:#ff4f8b;     /* hard shadow under the accent */
+  --ink:#140f38;
+  --display:"Modak","Baloo 2","Trebuchet MS",system-ui,sans-serif;
+  --body:"Baloo 2","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--night);color:var(--chuna);font-family:var(--body);font-size:16px;line-height:1.3;
+  -webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2.5px solid var(--chuna);outline-offset:2px}
+
+.app{min-height:100%;height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(250px,1fr) auto}
+
+/* ---------- name strip ---------- */
+.top{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;padding:8px 22px 6px;background:var(--night)}
+.brand{display:flex;align-items:baseline;gap:12px}
+h1{margin:0;font-family:var(--display);font-weight:400;font-size:40px;line-height:1;letter-spacing:.5px;color:var(--genda);
+  text-shadow:2px 2px 0 var(--gulabi),4px 4px 0 #2c46b0}
+.hi{font-weight:600;font-size:19px;color:var(--chuna);opacity:.9}
+.tag{margin:0;color:var(--dim);font-size:15px;font-weight:500}
+
+/* ---------- the street ---------- */
+.stage{position:relative;min-height:250px;background:#0c0926;overflow:hidden;touch-action:pan-y}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+
+/* ---------- the beat board ---------- */
+.deck{background:var(--night);padding:0 22px 16px;position:relative}
+.deck::before{content:"";display:block;height:8px;margin:0 -22px 12px;
+  background:repeating-linear-gradient(90deg,#ff4f8b 0 18px,#ffc531 18px 36px,#3bd884 36px 54px,#35d6e6 54px 72px)}
+.bar{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;max-width:1040px;margin:0 auto 10px}
+.play{flex:none;width:54px;height:54px;border-radius:50%;border:3px solid var(--ink);background:var(--genda);color:var(--ink);
+  display:grid;place-items:center;box-shadow:4px 4px 0 var(--gulabi);transition:transform .08s,box-shadow .08s}
+.play:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--gulabi)}
+.play svg{width:24px;height:24px;display:block}
+.play .i-pause{display:none}
+.play[aria-pressed="true"] .i-play{display:none}
+.play[aria-pressed="true"] .i-pause{display:block}
+
+.dial{display:grid;grid-template-columns:auto auto;align-items:baseline;column-gap:8px;row-gap:2px;min-width:128px;flex:1 1 128px;max-width:210px;
+  font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.dial output{justify-self:end;color:var(--chuna);font-variant-numeric:tabular-nums;letter-spacing:0;text-transform:none;font-size:14px}
+.dial input{grid-column:1/-1;width:100%;margin:0;height:22px;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.dial input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+.dial input::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+.dial input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:var(--genda);border:3px solid var(--ink);box-shadow:2px 2px 0 var(--gulabi)}
+.dial input::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--genda);border:3px solid var(--ink);box-shadow:2px 2px 0 var(--gulabi)}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.chip,.tool{height:36px;padding:0 14px;border-radius:18px;border:1.5px solid var(--line);background:transparent;font-size:15px;font-weight:600;white-space:nowrap}
+.chip:hover,.tool:hover{border-color:var(--dim)}
+.chip[aria-pressed="true"]{background:var(--chuna);color:var(--ink);border-color:var(--chuna)}
+.tool{display:inline-flex;align-items:center;gap:7px;border-color:transparent;background:var(--night-2)}
+.tool svg{width:17px;height:17px}
+.tools{display:flex;gap:8px}
+
+/* songs: one row of chips; the marigold one is playing, the thin line under it is how far the tune has got */
+.songbar{display:flex;align-items:center;gap:8px 12px;max-width:1040px;margin:0 auto 8px}
+.sl{flex:none;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.songs{margin-left:0;flex:1 1 auto;min-width:0;gap:6px}
+.chip.song{height:32px;padding:0 11px;font-size:14px;border-radius:16px}
+.chip.song[aria-pressed="true"]{background:var(--genda);border-color:var(--genda);box-shadow:2px 2px 0 var(--gulabi)}
+.now{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.prog{max-width:1040px;height:4px;margin:0 auto 8px;border-radius:2px;background:var(--line);overflow:hidden;opacity:.35;transition:opacity .2s}
+.prog i{display:block;height:100%;background:var(--genda);transform-origin:0 50%;transform:scaleX(0)}
+body.song .prog{opacity:1}
+
+.grid{--labw:128px;display:grid;gap:4px 5px;max-width:1040px;margin:0 auto;user-select:none;-webkit-user-select:none;touch-action:pan-y;
+  grid-template-columns:var(--labw) repeat(4,1fr) 6px repeat(4,1fr) 6px repeat(4,1fr) 6px repeat(4,1fr);
+  grid-template-rows:repeat(10,26px)}
+.lab{grid-row:calc(var(--r) + 1);grid-column:1;display:flex;align-items:center;gap:8px;padding:0 8px 0 2px;border:0;background:transparent;
+  border-radius:16px;font-size:15px;font-weight:700;text-align:left;min-width:0}
+.lab canvas{width:26px;height:26px;flex:none;border-radius:50%;background:var(--night-2);box-shadow:inset 0 0 0 1.5px var(--c)}
+.lab span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lab.b1{display:none}
+.lab.live canvas{background:var(--c)}
+.lab.lead{color:var(--genda)}
+.lab.lead canvas{box-shadow:inset 0 0 0 1.5px var(--c),0 0 0 2.5px var(--genda)}
+.cell{grid-row:calc(var(--r) + 1);grid-column:var(--col);min-width:0;padding:0;border-radius:8px;border:1.5px solid var(--line);
+  background:var(--night-2);transition:background-color .08s,border-color .08s}
+.cell.beat{background:#2b2264}
+.cell:hover{border-color:var(--dim)}
+.cell.on{background:var(--c);border-color:var(--c);box-shadow:inset 0 -4px 0 rgba(20,15,56,.25),inset 0 2px 0 rgba(255,255,255,.35)}
+.cell.ph{border-color:var(--chuna)}
+.cell.ph:not(.on){background:#3a2f86}
+.cell.off{opacity:.22;border-style:dashed;pointer-events:none}
+.help{max-width:1040px;margin:10px auto 0;color:var(--dim);font-size:14px;font-weight:500}
+.help kbd{font:inherit;font-weight:700;color:var(--chuna);border:1.5px solid var(--line);border-radius:6px;padding:0 6px}
+
+/* ---------- phone: street stays on top, the bar splits into two halves of eight ---------- */
+@media (max-width:760px){
+  .app{height:auto;grid-template-rows:auto auto auto}
+  .top{padding:6px 14px 4px;gap:4px 12px}
+  h1{font-size:30px;text-shadow:2px 2px 0 var(--gulabi),3px 3px 0 #2c46b0}
+  .hi{font-size:16px}
+  .tag{display:none}
+  .stage{position:sticky;top:0;z-index:3;height:42vh;min-height:236px;max-height:330px}
+  .deck{padding:0 12px 18px}
+  .deck::before{margin:0 -12px 10px;height:6px}
+  .bar{gap:10px 12px;margin-bottom:10px}
+  .play{width:50px;height:50px}
+  .dial{min-width:0;flex:1 1 0;max-width:none}
+  .chips{margin-left:0;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip,.tool{height:34px;padding:0 12px;font-size:14px}
+  .songbar{gap:8px;margin-bottom:8px}
+  .songs{flex:1 1 0;padding:2px 3px 4px 0}
+  .chip.song{height:38px;flex:none}
+  .tools{flex:1 1 100%}
+  .tools .tool{flex:1;justify-content:center}
+  .grid{--labw:34px;gap:4px;grid-template-columns:var(--labw) repeat(4,1fr) 4px repeat(4,1fr);
+    grid-template-rows:repeat(10,30px) 8px repeat(10,30px)}
+  .lab,.cell{grid-row:calc(var(--b) * 11 + var(--r) + 1)}
+  .lab canvas{width:28px;height:28px}
+  .cell{grid-column:var(--col8);border-radius:7px}
+  .lab{padding:0;gap:0;justify-content:center}
+  .lab span{display:none}
+  .lab.b1{display:flex}
+  .help .kb{display:none}
+}
+@media (max-width:760px) and (max-height:560px){ .stage{position:relative} }
+@media (max-width:350px){ .dial{font-size:11.5px;letter-spacing:.03em;column-gap:4px} .dial output{font-size:13px} .top{padding-left:10px;padding-right:10px} h1{font-size:27px} }
+@media (min-width:761px) and (max-height:800px){ .help{display:none} .deck{padding-bottom:12px} }
+@media (prefers-reduced-motion:reduce){ .play,.cell,.prog{transition:none} }
