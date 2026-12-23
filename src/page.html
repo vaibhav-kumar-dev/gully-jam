@@ -3,9 +3,27 @@
 <head>
 <meta charset="utf-8">
 <title>Gully Jam</title>
-<meta name="description" content="Gully Jam is an interactive music toy set on a night street. Ten characters, a dhol, a clay pot, a rubber horn, a harmonium, an auto-rickshaw, a tea glass, a pressure cooker, a tumbi, a pair of slippers and a cycle bell, each play one sound on a 16-step beat grid. Tap a character to hear it, paint squares to build a rhythm, change tempo, swing and starter beats, or pick one of eight old songs such as Happy Birthday, Jingle Bells and Twinkle Twinkle and the band plays the tune.">
+<meta name="description" content="Gully Jam is an interactive music toy set on a night street. Pull up a painted shop shutter and ten characters, a dhol, a clay pot, a rubber horn, a harmonium, an auto-rickshaw, a tea glass, a pressure cooker, a tumbi, a pair of slippers and a cycle bell, each play one sound on a 16-step beat grid. Tap a character to hear it, paint squares to build a rhythm, pick one of eight old songs, write your own tune in sargam (sa re ga ma, all twelve notes, in parts) and copy it out for Rive, or play Sawaal Jawab, a call-and-response memory game with the band.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#110d2b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gully Jam">
+<link rel="canonical" href="https://vaibhav-kumar-dev.github.io/gully-jam/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gully Jam">
+<meta property="og:description" content="A desi street band you can play in the browser. Pull up the shutter, wake the band, make a beat, write a tune and win the baraat.">
+<meta property="og:url" content="https://vaibhav-kumar-dev.github.io/gully-jam/">
+<meta property="og:image" content="https://vaibhav-kumar-dev.github.io/gully-jam/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gully Jam">
+<meta name="twitter:description" content="A desi street band you can play in the browser. Pull up the shutter, wake the band, make a beat, write a tune and win the baraat.">
+<meta name="twitter:image" content="https://vaibhav-kumar-dev.github.io/gully-jam/social.png">
 <style>
 /*__FONTS__*/
 /*__CSS__*/
@@ -18,11 +36,36 @@
       <h1>Gully Jam</h1>
       <span class="hi" lang="hi">गली जैम</span>
     </div>
-    <p class="tag">Ten street sounds, eight old songs, one beat. Tap anyone. Paint the grid.</p>
+    <p class="tag">Ten street sounds, eight old songs, and a tune of your own.</p>
+    <div class="acts">
+      <button class="gbtn" id="gameBtn" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3.5V14H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M20 9.5a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2v3l-3.5-3H13"/></svg>
+        Sawaal Jawab
+      </button>
+      <button class="ibtn" id="shutBtn" type="button" aria-pressed="true" aria-label="Lift the shutter">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4h17v16M3.5 4v16M3.5 8h17M3.5 12h17M3.5 16h17"/><path class="dn" d="M12 18.5v3.5M9.8 20l2.2 2.2 2.2-2.2"/></svg>
+      </button>
+    </div>
   </header>
 
   <div class="stage" id="stage">
-    <canvas id="cv" role="img" aria-label="A night street with ten instruments that have faces: a dhol, a clay pot, a rubber horn, a harmonium, an auto-rickshaw, a glass of tea, a pressure cooker, a tumbi, a pair of slippers and a cycle bell. Tap one to hear it."></canvas>
+    <canvas id="cv" role="img" aria-label="A night street with ten instruments that have faces: a dhol, a clay pot, a rubber horn, a harmonium, an auto-rickshaw, a glass of tea, a pressure cooker, a tumbi, a pair of slippers and a cycle bell. Tap one to hear it. A painted shop shutter covers the street until you pull it up."></canvas>
+    <div class="hud" id="hud" hidden>
+      <span class="hturn"><b id="hudTurn">Sawaal</b><i id="hudSub">listen</i></span>
+      <span class="hround" id="hudRound">1/8</span>
+      <span class="hlives" id="hudLives" role="img" aria-label="3 of 3 chances left"><i></i><i></i><i></i></span>
+      <button class="hquit" id="hudQuit" type="button" aria-label="Quit the game">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>
+      </button>
+    </div>
+    <div class="card" id="card" hidden role="dialog" aria-labelledby="cardT" aria-describedby="cardS">
+      <h2 id="cardT"></h2>
+      <p id="cardS"></p>
+      <div class="cbtns">
+        <button class="gbtn" id="cardA" type="button">Play again</button>
+        <button class="tool" id="cardB" type="button">Back to the jam</button>
+      </div>
+    </div>
   </div>
 
   <section class="deck" aria-label="Beat board">
@@ -55,8 +98,40 @@
       <span class="now" id="now" aria-live="polite"></span>
     </div>
     <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+    <section class="tune" id="tune" hidden aria-label="Tune maker">
+      <div class="trow">
+        <span class="tl" id="tpl">Parts</span>
+        <div class="tparts" id="tparts" role="group" aria-labelledby="tpl"></div>
+        <button class="tool" id="tAdd" type="button">+ Part</button>
+        <button class="tool" id="tDup" type="button">Copy part</button>
+        <button class="tool" id="tDel" type="button">Remove</button>
+        <button class="tool tog" id="tLoop" type="button" aria-pressed="false">Loop this part</button>
+      </div>
+      <div class="trow">
+        <span class="tl" id="tvl">Sung by</span>
+        <div class="tvoices" id="tvoices" role="group" aria-labelledby="tvl"></div>
+        <label class="tsel">Sa = <select id="tRoot" name="sa"></select></label>
+        <div class="seg" id="tOct" role="group" aria-label="Saptak: which octave the rows show">
+          <button type="button" data-o="-1" aria-pressed="false">Low</button><button type="button" data-o="0" aria-pressed="true">Mid</button><button type="button" data-o="1" aria-pressed="false">High</button>
+        </div>
+      </div>
+      <div class="tgrid" id="tgrid" role="group" aria-label="Tune: thirteen notes from Sa to the next Sa, sixteen steps"></div>
+      <p class="thelp" id="thelp"></p>
+      <div class="trow last">
+        <button class="tool" id="tUndo" type="button" disabled>Undo</button>
+        <button class="tool" id="tClear" type="button">Clear tune</button>
+        <label class="tsel">Start from <select id="tSong" name="from"><option value="">a song…</option></select></label>
+        <button class="tool hot" id="tRive" type="button">Take it to Rive</button>
+      </div>
+      <div class="tout" id="tout" hidden>
+        <div class="touthead"><span id="toutMsg" aria-live="polite"></span>
+          <span class="toutacts"><button class="tool hot" id="toutZip" type="button">Download pack (.zip)</button><button class="tool" id="toutCopy" type="button">Copy table</button><button class="tool" id="toutClose" type="button">Close</button></span></div>
+        <p class="toutnote">Rive plays a sound file as it is and cannot change its pitch. So the pack holds this table, one sound file for every note your tune uses, and the ten band sounds.</p>
+        <textarea id="toutText" name="rive" readonly rows="9" spellcheck="false" aria-label="Your tune and beat as a Luau table for Rive"></textarea>
+      </div>
+    </section>
     <div class="grid" id="grid" role="group" aria-label="Sixteen steps for each of the ten sounds"></div>
-    <p class="help">Pick a song and the band plays the tune; the grid is the rhythm under it. Tap a square to add a hit, or drag sideways to paint a run. <span class="kb">Keys <kbd>1</kbd> to <kbd>9</kbd> and <kbd>0</kbd> play the band, <kbd>Space</kbd> starts and stops.</span></p>
+    <p class="help">Pick a song and the band plays the tune, or press My tune and write your own; the grid is the rhythm under it. Tap a square to add a hit, or drag sideways to paint a run. <span class="kb">Keys <kbd>1</kbd> to <kbd>9</kbd> and <kbd>0</kbd> play the band, <kbd>Space</kbd> starts and stops.</span></p>
   </section>
 </div>
 <script>

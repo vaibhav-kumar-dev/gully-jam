@@ -1,8 +1,8 @@
 {
   "name": "gully-jam",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "A street band you can play in the browser: ten characters, a 16-step beat grid and eight old tunes.",
+  "description": "A desi street band you can play in the browser: a shutter to pull up, ten characters, a 16-step beat grid, a tune maker with all twelve notes, eight old tunes and a call-and-response game.",
   "scripts": {
     "build": "node build.mjs"
   },
